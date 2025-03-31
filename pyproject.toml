@@ -1,0 +1,11 @@
+[project]
+name = "laurelharp-tools"
+version = "0.1.0"
+description = "Ngramas de palabras y de letras, con cuentas y parecido entre textos"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["ngramas", "texto", "frecuencia", "jaccard", "parecido"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
