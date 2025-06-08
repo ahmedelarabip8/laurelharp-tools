@@ -1,3 +1,5 @@
+import pytest
+
 from ngramas import ngramas, palabras
 
 
@@ -18,3 +20,8 @@ def test_ngramas():
 
 def test_ngramas_cuando_no_cabe_ninguna_ventana():
     assert ngramas("ab", 3) == []
+
+
+def test_ngramas_con_una_n_que_no_vale():
+    with pytest.raises(ValueError):
+        ngramas("abc", 0)
