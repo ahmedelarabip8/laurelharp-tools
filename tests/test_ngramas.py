@@ -1,6 +1,6 @@
 import pytest
 
-from ngramas import ngramas, palabras
+from ngramas import cuenta, ngramas, palabras
 
 
 def test_palabras():
@@ -25,3 +25,11 @@ def test_ngramas_cuando_no_cabe_ninguna_ventana():
 def test_ngramas_con_una_n_que_no_vale():
     with pytest.raises(ValueError):
         ngramas("abc", 0)
+
+
+def test_cuenta():
+    assert cuenta("abab") == {("a", "b"): 2, ("b", "a"): 1}
+
+
+def test_cuenta_sobre_palabras():
+    assert cuenta(palabras("ir y venir y venir"))[("y", "venir")] == 2
