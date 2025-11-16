@@ -1,3 +1,5 @@
+"""Ngramas de palabras y de letras, con sus cuentas."""
+
 import re
 
 
