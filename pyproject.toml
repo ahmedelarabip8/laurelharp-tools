@@ -1,6 +1,6 @@
 [project]
 name = "laurelharp-tools"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ngramas de palabras y de letras, con cuentas y parecido entre textos"
 requires-python = ">=3.9"
 license = { text = "MIT" }
