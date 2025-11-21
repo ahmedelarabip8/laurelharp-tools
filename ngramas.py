@@ -2,6 +2,8 @@
 
 import re
 
+__all__ = ["cuenta", "ngramas", "palabras"]
+
 
 RE_PALABRA = re.compile(r"\w+")
 
