@@ -1,6 +1,6 @@
 import pytest
 
-from ngramas import cuenta, ngramas, palabras
+from ngramas import cuenta, frecuentes, ngramas, palabras
 
 
 def test_palabras():
@@ -33,3 +33,13 @@ def test_cuenta():
 
 def test_cuenta_sobre_palabras():
     assert cuenta(palabras("ir y venir y venir"))[("y", "venir")] == 2
+
+
+def test_frecuentes():
+    assert frecuentes("abab", 2, 1) == [(("a", "b"), 2)]
+
+
+def test_frecuentes_rompe_el_empate_por_orden():
+    trozos = palabras("ir y venir y venir")
+    assert frecuentes(trozos, 2, 2) == [(("y", "venir"), 2),
+                                        (("ir", "y"), 1)]
