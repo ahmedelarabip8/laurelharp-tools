@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-__all__ = ["cuenta", "ngramas", "palabras"]
+__all__ = ["cuenta", "frecuentes", "ngramas", "palabras"]
 
 
 RE_PALABRA = re.compile(r"\w+")
@@ -29,3 +29,9 @@ def cuenta(secuencia, n: int = 2) -> dict[tuple, int]:
     for grama in ngramas(secuencia, n):
         salida[grama] = salida.get(grama, 0) + 1
     return salida
+
+
+def frecuentes(secuencia, n=2, cuantos=5):
+    """Los ngramas que mas salen; a igualdad de cuenta, por orden."""
+    pares = cuenta(secuencia, n).items()
+    return sorted(pares, key=lambda par: (-par[1], par[0]))[:cuantos]
