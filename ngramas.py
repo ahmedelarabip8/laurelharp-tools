@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-__all__ = ["cuenta", "frecuentes", "ngramas", "palabras"]
+__all__ = ["cuenta", "frecuentes", "ngramas", "palabras", "parecido"]
 
 
 RE_PALABRA = re.compile(r"\w+")
@@ -37,3 +37,11 @@ def frecuentes(secuencia, n=2, cuantos=5):
         raise ValueError("cuantos tiene que ser 1 o mas")
     pares = cuenta(secuencia, n).items()
     return sorted(pares, key=lambda par: (-par[1], par[0]))[:cuantos]
+
+
+def parecido(una, otra, n=2):
+    """Jaccard sobre los ngramas de letras: 1 es igual, 0 es nada en comun."""
+    juego, otro = set(ngramas(una, n)), set(ngramas(otra, n))
+    if not juego and not otro:
+        return 0.0
+    return round(len(juego & otro) / len(juego | otro), 2)
