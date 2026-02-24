@@ -43,3 +43,8 @@ def test_frecuentes_rompe_el_empate_por_orden():
     trozos = palabras("ir y venir y venir")
     assert frecuentes(trozos, 2, 2) == [(("y", "venir"), 2),
                                         (("ir", "y"), 1)]
+
+
+def test_frecuentes_con_un_cuantos_que_no_vale():
+    with pytest.raises(ValueError):
+        frecuentes("abab", 2, 0)
