@@ -1,6 +1,6 @@
 import pytest
 
-from ngramas import cuenta, frecuentes, ngramas, palabras
+from ngramas import cuenta, frecuentes, ngramas, palabras, parecido
 
 
 def test_palabras():
@@ -48,3 +48,16 @@ def test_frecuentes_rompe_el_empate_por_orden():
 def test_frecuentes_con_un_cuantos_que_no_vale():
     with pytest.raises(ValueError):
         frecuentes("abab", 2, 0)
+
+
+def test_parecido():
+    assert parecido("hola", "hola") == 1.0
+    assert parecido("hola", "abcd") == 0.0
+
+
+def test_parecido_aguanta_un_plural_de_mas():
+    assert parecido("motocicleta", "motocicletas") > 0.8
+
+
+def test_parecido_de_dos_cadenas_sin_ngramas():
+    assert parecido("a", "a") == 0.0
