@@ -31,7 +31,7 @@ def cuenta(secuencia, n: int = 2) -> dict[tuple, int]:
     return salida
 
 
-def frecuentes(secuencia, n=2, cuantos=5):
+def frecuentes(secuencia, n: int = 2, cuantos: int = 5) -> list[tuple]:
     """Los ngramas que mas salen; a igualdad de cuenta, por orden."""
     if cuantos < 1:
         raise ValueError("cuantos tiene que ser 1 o mas")
@@ -39,7 +39,7 @@ def frecuentes(secuencia, n=2, cuantos=5):
     return sorted(pares, key=lambda par: (-par[1], par[0]))[:cuantos]
 
 
-def parecido(una, otra, n=2):
+def parecido(una: str, otra: str, n: int = 2) -> float:
     """Jaccard sobre los ngramas de letras: 1 es igual, 0 es nada en comun."""
     juego, otro = set(ngramas(una, n)), set(ngramas(otra, n))
     if not juego and not otro:
