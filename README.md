@@ -1,5 +1,7 @@
 # laurelharp-tools
 
+![tests](https://github.com/ahmedelarabip8/laurelharp-tools/actions/workflows/tests.yml/badge.svg)
+
 Ngramas de palabras y de letras, con cuentas y parecido entre textos.
 
 ## Uso
