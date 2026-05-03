@@ -19,3 +19,13 @@ ngramas.py  modulo principal
 tests/      tests con pytest
 docs/       notas de diseno
 ```
+
+## API
+
+| funcion | que devuelve |
+| --- | --- |
+| `palabras(texto)` | las palabras del texto en minusculas, sin signos |
+| `ngramas(secuencia, n)` | las ventanas seguidas de n elementos, como tuplas |
+| `cuenta(secuencia, n)` | cuantas veces sale cada ngrama |
+| `frecuentes(secuencia, n, cuantos)` | los ngramas que mas salen, de mas a menos |
+| `parecido(una, otra, n)` | el parecido de 0 a 1 entre las dos cadenas |
