@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- frecuentes(): los ngramas que mas salen, de mas a menos
+- parecido(): el parecido de 0 a 1 entre las dos cadenas
+- Los tests corren en GitHub Actions
+
 ## 0.2.0
 
 - cuenta(): cuantas veces sale cada ngrama
